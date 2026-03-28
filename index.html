@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monopoli 🎀 Superando la Dependencia a la IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fffafb; /* Rosa muy clarito */
+        }
+        h1, h2, h3, h4, .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #ec4899, #8b5cf6); /* Rosa a Violeta */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .chat-bubble-ai {
+            border-bottom-left-radius: 0.5rem;
+        }
+        .chat-bubble-user {
+            border-bottom-right-radius: 0.5rem;
+        }
+        /* Decoraciones flotantes */
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="text-slate-700 antialiased overflow-x-hidden">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md shadow-sm border-b border-pink-100 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="bg-pink-100 p-2 rounded-xl text-pink-500">
+                        <i data-lucide="sparkles" class="h-6 w-6"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-slate-800 font-poppins">Monopoli 🌸</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#problema" class="text-slate-500 hover:text-pink-500 transition-colors font-semibold">El Problema</a>
+                    <a href="#solucion" class="text-slate-500 hover:text-pink-500 transition-colors font-semibold">Solución ✨</a>
+                    <a href="#demo" class="text-slate-500 hover:text-pink-500 transition-colors font-semibold">Demo de IA</a>
+                    <a href="#equipo" class="text-slate-500 hover:text-pink-500 transition-colors font-semibold">El Equipo 💖</a>
+                </div>
+                <!-- Menú móvil -->
+                <div class="md:hidden flex items-center">
+                    <i data-lucide="menu" class="h-6 w-6 text-pink-500"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-36 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12 relative">
+        <!-- Decoraciones de fondo -->
+        <div class="absolute top-20 left-10 w-32 h-32 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 float-anim"></div>
+        <div class="absolute bottom-10 right-20 w-40 h-40 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-50 float-anim" style="animation-delay: 2s;"></div>
+
+        <div class="flex-1 text-center md:text-left space-y-6 relative z-10">
+            <div class="inline-block px-5 py-2 rounded-full bg-pink-50 border border-pink-200 text-pink-600 font-bold text-sm mb-2 shadow-sm">
+                🎀 Proyecto de Innovación - UdeG
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-slate-800">
+                La IA debe ser tu copiloto, <br>
+                <span class="gradient-text">no tu piloto automático ✨</span>
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto md:mx-0 font-medium">
+                Ocho de cada diez alumnos tienen un apego "alto" a la tecnología. Estamos perdiendo nuestra capacidad de análisis. 
+                Monopoli te devuelve la autonomía y el pensamiento crítico con mucho estilo.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-6">
+                <a href="#solucion" class="px-8 py-3.5 rounded-full bg-pink-500 text-white font-bold hover:bg-pink-600 transition shadow-lg shadow-pink-300/50 flex items-center justify-center gap-2">
+                    Conoce la Solución <i data-lucide="heart" class="w-4 h-4"></i>
+                </a>
+                <a href="#demo" class="px-8 py-3.5 rounded-full bg-white border-2 border-pink-100 text-pink-600 font-bold hover:bg-pink-50 transition flex items-center justify-center gap-2 shadow-sm">
+                    Probar la IA <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+        <div class="flex-1 w-full relative z-10 mt-10 md:mt-0">
+            <div class="absolute inset-0 bg-gradient-to-tr from-pink-200 to-violet-200 rounded-[3rem] transform rotate-6 scale-105 -z-10 shadow-inner"></div>
+            <!-- Imagen cute / aesthetic -->
+            <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Estudio aesthetic" class="rounded-[3rem] shadow-2xl shadow-pink-200 w-full object-cover h-[450px] border-4 border-white">
+        </div>
+    </section>
+
+    <!-- Sección del Problema -->
+    <section id="problema" class="bg-white py-24 border-y border-pink-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4 font-poppins">La Dependencia Cognitiva a la IA 📉</h2>
+                <p class="text-slate-500 font-medium text-lg">El uso excesivo de herramientas de IA para tareas está generando consecuencias negativas en nuestro aprendizaje.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tarjeta 1 -->
+                <div class="p-8 bg-rose-50/50 rounded-[2rem] border-2 border-rose-100 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl hover:shadow-rose-100 group">
+                    <div class="w-14 h-14 bg-white text-rose-400 rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i data-lucide="brain" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 font-poppins">Adiós Pensamiento Crítico</h3>
+                    <p class="text-slate-500 text-sm font-medium leading-relaxed">Al recibir respuestas directas, dejamos de analizar, comparar y argumentar por nosotras mismas, debilitando la lógica.</p>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="p-8 bg-violet-50/50 rounded-[2rem] border-2 border-violet-100 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl hover:shadow-violet-100 group">
+                    <div class="w-14 h-14 bg-white text-violet-400 rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i data-lucide="battery-warning" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 font-poppins">Menos Autonomía</h3>
+                    <p class="text-slate-500 text-sm font-medium leading-relaxed">Creamos una dependencia donde no nos sentimos capaces de investigar o resolver problemas sin que una máquina lo haga primero.</p>
+                </div>
+                <!-- Tarjeta 3 -->
+                <div class="p-8 bg-fuchsia-50/50 rounded-[2rem] border-2 border-fuchsia-100 hover:-translate-y-2 transition-all duration-300 hover:shadow-xl hover:shadow-fuchsia-100 group">
+                    <div class="w-14 h-14 bg-white text-fuchsia-400 rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i data-lucide="briefcase" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-slate-800 font-poppins">Desventaja Futura</h3>
+                    <p class="text-slate-500 text-sm font-medium leading-relaxed">El deterioro educativo genera profesionales con habilidades limitadas para un mercado laboral súper competitivo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de la Solución -->
+    <section id="solucion" class="py-24 bg-[#fffafb]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="flex-1 space-y-10">
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-800 mb-4 font-poppins">Nuestra Solución Integral 💡</h2>
+                        <p class="text-slate-500 font-medium text-lg">Atacamos el problema con mucha empatía, pláticas y una reestructuración tecnológica linda y funcional.</p>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div class="flex gap-5 group">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-12 h-12 bg-pink-100 text-pink-500 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-pink-500 group-hover:text-white transition-colors">1</div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-800 mb-2 font-poppins">Prompts Estratégicos</h4>
+                                <p class="text-slate-500 text-sm font-medium leading-relaxed">Una web con prompts de "andamiaje cognitivo". La IA no te hace la tarea, te hace preguntas lindas para que construyas el conocimiento paso a paso.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-5 group">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-12 h-12 bg-violet-100 text-violet-500 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-violet-500 group-hover:text-white transition-colors">2</div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-800 mb-2 font-poppins">Pláticas de Concientización</h4>
+                                <p class="text-slate-500 text-sm font-medium leading-relaxed">Charlas súper interesantes en prepas y universidades sobre cómo la IA afecta nuestro desarrollo cerebral si no la usamos bien.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-5 group">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-12 h-12 bg-fuchsia-100 text-fuchsia-500 rounded-2xl flex items-center justify-center font-bold text-xl group-hover:bg-fuchsia-500 group-hover:text-white transition-colors">3</div>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-slate-800 mb-2 font-poppins">Autoevaluación Continua</h4>
+                                <p class="text-slate-500 text-sm font-medium leading-relaxed">Indicadores cute para reflexionar sobre cuánto entendimos realmente antes y después de usar la app.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-1 w-full relative">
+                    <div class="absolute -top-6 -right-6 text-6xl float-anim">✨</div>
+                    <div class="absolute -bottom-6 -left-6 text-6xl float-anim" style="animation-delay: 1.5s;">🌸</div>
+                    
+                    <div class="bg-white p-4 rounded-[3rem] shadow-2xl shadow-pink-100 border border-pink-50 relative z-10 transform -rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <!-- Imagen aesthetic estudio/amigas -->
+                        <img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chicas estudiando" class="rounded-[2.5rem] w-full h-auto object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Interactiva -->
+    <section id="demo" class="py-24 bg-pink-50 relative overflow-hidden">
+        <!-- Manchas decorativas -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white rounded-full mix-blend-overlay filter blur-3xl opacity-60"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-violet-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
+
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12">
+                <span class="bg-white text-pink-500 px-4 py-1.5 rounded-full text-sm font-bold shadow-sm inline-block mb-4 border border-pink-100">Pruébalo ahora 🎀</span>
+                <h2 class="text-3xl font-bold mb-4 text-slate-800 font-poppins">IA Común vs. IA Monopoli</h2>
+                <p class="text-slate-500 font-medium">Mira cómo un simple cambio de enfoque hace que aprendas de verdad.</p>
+            </div>
+
+            <!-- Interfaz tipo chat cute -->
+            <div class="bg-white rounded-[2.5rem] border-2 border-pink-100 overflow-hidden shadow-2xl shadow-pink-200/50">
+                <!-- Header del chat -->
+                <div class="bg-pink-50/50 px-6 py-5 flex items-center justify-between border-b-2 border-pink-100 backdrop-blur-sm">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-tr from-pink-400 to-violet-400 rounded-full flex items-center justify-center text-white shadow-md">
+                            <i data-lucide="bot" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-800 font-poppins leading-tight">Asistente Monopoli</h3>
+                            <span class="text-xs text-green-500 font-bold flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-green-500 inline-block animate-pulse"></span> En línea
+                            </span>
+                        </div>
+                    </div>
+                    <div class="text-2xl">✨</div>
+                </div>
+
+                <!-- Cuerpo del chat -->
+                <div class="p-6 md:p-8 space-y-6 h-[420px] overflow-y-auto bg-[#fffafb] scroll-smooth" id="chat-container">
+                    
+                    <div class="text-center text-xs text-slate-400 font-bold mb-6">HOY 10:20 AM</div>
+
+                    <!-- Mensaje del usuario -->
+                    <div class="flex justify-end">
+                        <div class="bg-pink-500 text-white px-6 py-4 rounded-[1.5rem] chat-bubble-user max-w-[85%] shadow-md shadow-pink-200">
+                            <p class="font-medium text-[15px]">¡Hola! Tengo que hacer un ensayo sobre las causas de la Revolución Francesa. ¿Me lo escribes plis? 🥺</p>
+                        </div>
+                    </div>
+
+                    <!-- Botones para elegir simulación -->
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 py-8 mt-4" id="simulation-buttons">
+                        <button onclick="simulateBadAI()" class="px-6 py-3.5 bg-white text-slate-600 border-2 border-slate-200 rounded-full hover:border-slate-300 hover:bg-slate-50 transition font-bold shadow-sm flex items-center gap-2">
+                            🤖 IA Tradicional (Aburrida)
+                        </button>
+                        <button onclick="simulateMonopoliAI()" class="px-6 py-3.5 bg-gradient-to-r from-pink-500 to-violet-500 text-white border-2 border-transparent rounded-full hover:shadow-lg hover:shadow-pink-300 transition font-bold flex items-center gap-2 transform hover:scale-105 duration-200">
+                            🌸 IA Monopoli (Cool)
+                        </button>
+                    </div>
+
+                    <!-- Contenedor dinámico -->
+                    <div id="dynamic-response" class="hidden space-y-6"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo -->
+    <section id="equipo" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-pink-500 font-bold tracking-wider uppercase text-sm mb-2 block">Creadoras del Cambio</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4 font-poppins">El Equipo Monopoli 💖</h2>
+                <p class="text-slate-500 font-medium">Estudiantes de la UdeG comprometidos con la innovación tecnológica y una educación más bonita y ética.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Camila -->
+                <div class="bg-[#fffafb] rounded-[2rem] p-8 text-center border-2 border-pink-50 hover:shadow-xl hover:shadow-pink-100 transition-all group">
+                    <div class="w-24 h-24 bg-gradient-to-br from-pink-200 to-pink-300 rounded-full mx-auto flex items-center justify-center text-white text-3xl font-bold mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                        CM
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 font-poppins">Camila Martínez</h3>
+                    <p class="text-pink-500 text-sm font-bold mb-4 uppercase tracking-wide">Facilitadora 🎀</p>
+                    <p class="text-slate-500 text-sm font-medium">Tiene la visión para anticipar desafíos y el talento para simplificarlos, convirtiendo lo complejo en algo ágil.</p>
+                </div>
+
+                <!-- Hilary -->
+                <div class="bg-[#fffafb] rounded-[2rem] p-8 text-center border-2 border-pink-50 hover:shadow-xl hover:shadow-purple-100 transition-all group">
+                    <div class="w-24 h-24 bg-gradient-to-br from-purple-200 to-purple-300 rounded-full mx-auto flex items-center justify-center text-white text-3xl font-bold mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                        HR
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 font-poppins">Hilary Rodríguez</h3>
+                    <p class="text-purple-500 text-sm font-bold mb-4 uppercase tracking-wide">Soporte 🤝</p>
+                    <p class="text-slate-500 text-sm font-medium">Le encanta esforzarse, ayudar a sus compañeros y trabajar en equipo para lograr resultados increíbles.</p>
+                </div>
+
+                <!-- Fernanda -->
+                <div class="bg-[#fffafb] rounded-[2rem] p-8 text-center border-2 border-pink-50 hover:shadow-xl hover:shadow-emerald-100 transition-all group">
+                    <div class="w-24 h-24 bg-gradient-to-br from-emerald-200 to-emerald-300 rounded-full mx-auto flex items-center justify-center text-white text-3xl font-bold mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                        FT
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 font-poppins">Fernanda Torres</h3>
+                    <p class="text-emerald-500 text-sm font-bold mb-4 uppercase tracking-wide">Investigación 🔍</p>
+                    <p class="text-slate-500 text-sm font-medium">Toma la iniciativa siempre, y cuando se trata de algo importante se súper concentra para dar lo mejor.</p>
+                </div>
+
+                <!-- Braulio -->
+                <div class="bg-[#fffafb] rounded-[2rem] p-8 text-center border-2 border-pink-50 hover:shadow-xl hover:shadow-orange-100 transition-all group">
+                    <div class="w-24 h-24 bg-gradient-to-br from-orange-200 to-orange-300 rounded-full mx-auto flex items-center justify-center text-white text-3xl font-bold mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                        BR
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 font-poppins">Braulio Rodriguez</h3>
+                    <p class="text-orange-500 text-sm font-bold mb-4 uppercase tracking-wide">Actualidad 📱</p>
+                    <p class="text-slate-500 text-sm font-medium">Súper dedicado a los temas que le apasionan, manteniéndose siempre al día con las tendencias tech.</p>
+                </div>
+
+                <!-- Oscar -->
+                <div class="bg-[#fffafb] rounded-[2rem] p-8 text-center border-2 border-pink-50 hover:shadow-xl hover:shadow-blue-100 transition-all group">
+                    <div class="w-24 h-24 bg-gradient-to-br from-blue-200 to-blue-300 rounded-full mx-auto flex items-center justify-center text-white text-3xl font-bold mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                        OG
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 font-poppins">Oscar González</h3>
+                    <p class="text-blue-500 text-sm font-bold mb-4 uppercase tracking-wide">Ciberseguridad 🛡️</p>
+                    <p class="text-slate-500 text-sm font-medium">Su mayor fortaleza es el trabajo en equipo, aportando información clave de seguridad para el éxito.</p>
+                </div>
+
+                <!-- Karla -->
+                <div class="bg-[#fffafb] rounded-[2rem] p-8 text-center border-2 border-pink-50 hover:shadow-xl hover:shadow-teal-100 transition-all group">
+                    <div class="w-24 h-24 bg-gradient-to-br from-teal-200 to-teal-300 rounded-full mx-auto flex items-center justify-center text-white text-3xl font-bold mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                        KG
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 font-poppins">Karla González</h3>
+                    <p class="text-teal-500 text-sm font-bold mb-4 uppercase tracking-wide">Fuentes 📚</p>
+                    <p class="text-slate-500 text-sm font-medium">Motivadísima a apoyar siempre, destacando muchísimo en la búsqueda profunda de información.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pink-100 text-pink-800 py-12 border-t-4 border-pink-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="h-6 w-6 text-pink-500"></i>
+                <span class="font-bold text-xl font-poppins">Monopoli</span>
+            </div>
+            <div class="text-center md:text-left text-sm font-medium">
+                <p>Centro Universitario de Guadalajara (UdeG) 🎓</p>
+                <p>Materia: Pensamiento Crítico | Hecho con 💖</p>
+            </div>
+            <div class="text-sm font-bold text-pink-600">
+                <p>© 2026 Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        const buttonsContainer = document.getElementById('simulation-buttons');
+        const responseContainer = document.getElementById('dynamic-response');
+        const chatContainer = document.getElementById('chat-container');
+
+        function simulateBadAI() {
+            buttonsContainer.style.display = 'none';
+            responseContainer.innerHTML = `
+                <div class="flex justify-start">
+                    <div class="bg-white text-slate-600 px-6 py-4 rounded-[1.5rem] chat-bubble-ai max-w-[85%] border-2 border-slate-200 shadow-sm">
+                        <p class="text-[15px] mb-3">Claro, aquí tienes tu ensayo listo para copiar:</p>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 italic text-sm mb-4">
+                            "La Revolución Francesa inició en 1789 por la desigualdad social, la crisis financiera del Estado ocasionada por guerras y gastos excesivos de la corte, y la influencia..."
+                        </div>
+                        <div class="bg-red-50 text-red-600 p-3 rounded-xl text-xs font-bold border border-red-100 flex items-start gap-2">
+                            <i data-lucide="siren" class="w-4 h-4 shrink-0"></i>
+                            <p>¡Oh no! 🚩 Copiar esto significa que no practicaste tu redacción ni análisis. A largo plazo esto afecta tu memoria y pensamiento crítico.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center pt-4">
+                    <button onclick="resetDemo()" class="text-sm font-bold text-pink-400 hover:text-pink-600 bg-pink-50 px-4 py-2 rounded-full transition-colors">↺ Intentar de nuevo</button>
+                </div>
+            `;
+            responseContainer.classList.remove('hidden');
+            lucide.createIcons();
+            chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' });
+        }
+
+        function simulateMonopoliAI() {
+            buttonsContainer.style.display = 'none';
+            responseContainer.innerHTML = `
+                <div class="flex justify-start">
+                    <div class="bg-violet-50 text-violet-800 px-6 py-4 rounded-[1.5rem] chat-bubble-ai max-w-[85%] border-2 border-violet-200 shadow-sm">
+                        <p class="text-[15px] mb-3">¡Me encanta el tema! ✨ Pero no te haré el ensayo completo. Mejor te guío para que tú lo redactes súper bien. Para empezar, analicemos las causas.</p>
+                        <p class="text-[15px] mb-2 font-bold">Te doy 3 áreas clave para investigar:</p>
+                        <ul class="list-none space-y-2 mb-4">
+                            <li class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-violet-100 text-sm shadow-sm">🪙 <strong>Economía:</strong> ¿Qué pasaba con los impuestos?</li>
+                            <li class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-violet-100 text-sm shadow-sm">👥 <strong>Social:</strong> Los famosos tres estados</li>
+                            <li class="flex items-center gap-2 bg-white px-3 py-2 rounded-lg border border-violet-100 text-sm shadow-sm">📖 <strong>Ideas:</strong> La Ilustración</li>
+                        </ul>
+                        <p class="text-[15px] font-bold text-violet-600 mb-4">¿Sobre cuál de estos puntos te gustaría que platiquemos primero para armar tu introducción?</p>
+                        
+                        <div class="bg-green-50 text-green-700 p-3 rounded-xl text-xs font-bold border border-green-200 flex items-start gap-2">
+                            <i data-lucide="party-popper" class="w-4 h-4 shrink-0"></i>
+                            <p>¡Yey! 🌟 Andamiaje cognitivo en acción. Ahora tu cerebro tiene que elegir, pensar y estructurar la información por sí mismo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center pt-4">
+                    <button onclick="resetDemo()" class="text-sm font-bold text-pink-400 hover:text-pink-600 bg-pink-50 px-4 py-2 rounded-full transition-colors">↺ Intentar de nuevo</button>
+                </div>
+            `;
+            responseContainer.classList.remove('hidden');
+            lucide.createIcons();
+            chatContainer.scrollTo({ top: chatContainer.scrollHeight, behavior: 'smooth' });
+        }
+
+        function resetDemo() {
+            responseContainer.classList.add('hidden');
+            setTimeout(() => {
+                responseContainer.innerHTML = '';
+                buttonsContainer.style.display = 'flex';
+                chatContainer.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 100);
+        }
+    </script>
+</body>
+</html>
